@@ -23,7 +23,7 @@ Suffix List.
   gem.metadata["source_code_uri"] = gem.homepage
   gem.metadata["changelog_uri"] = "https://github.com/knu/ruby-domain_name/blob/master/CHANGELOG.md"
 
-  gem.files         = `git ls-files -- lib data CHANGELOG.md LICENSE.txt README.md`.split($/)
+  gem.files         = `git ls-files -- lib data .document CHANGELOG.md LICENSE.txt README.md`.split($/)
   gem.executables   = gem.files.grep(%r{^bin/}).map{ |f| File.basename(f) }
   gem.require_paths = ["lib"]
 
