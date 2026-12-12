@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.7.20261208](https://github.com/knu/ruby-domain_name/tree/v0.7.20261208) (2026-12-12)
+[Full Changelog](https://github.com/knu/ruby-domain_name/compare/v0.7.20261117...v0.7.20261208)
+
+- Update the eTLD database to 2026-12-08 20:45:14 UTC
+
 ## [v0.7.20261117](https://github.com/knu/ruby-domain_name/tree/v0.7.20261117) (2026-11-18)
 [Full Changelog](https://github.com/knu/ruby-domain_name/compare/v0.7.20261031...v0.7.20261117)
 
