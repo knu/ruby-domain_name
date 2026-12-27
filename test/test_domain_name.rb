@@ -3,6 +3,26 @@ require 'helper'
 require 'ipaddr'
 
 class TestDomainName < Test::Unit::TestCase
+  test "look up a public suffix and convert Punycode in a Ractor" do
+    omit("Ractor is not available") unless defined?(Ractor)
+
+    worker = Ractor.new do
+      domain = DomainName.new("www.example.co.uk").domain
+      encoded = DomainName::Punycode.encode("é")
+      [domain, encoded, DomainName::Punycode.decode(encoded)]
+    end
+
+    result = worker.respond_to?(:value) ? worker.value : worker.take
+    assert_equal ["example.co.uk", "9ca", "é"], result
+  end
+
+  test "normalize an internationalized domain name in a Ractor" do
+    omit("Ractor-safe unicode_normalize requires Ruby 4.1") if Gem::Version.new(RUBY_VERSION) < Gem::Version.new("4.1")
+
+    worker = Ractor.new { DomainName.new("e\u0301.example.co.uk").hostname_idn }
+    assert_equal "é.example.co.uk", worker.value
+  end
+
   test "raise ArgumentError if hostname starts with a dot" do
     [
       # Leading dot.

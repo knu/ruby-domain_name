@@ -10642,7 +10642,7 @@ class DomainName
     "zabc.net" => 0,
     "zz.ac" => 0,
     "zzo.kr" => 0,
-  }
+  }.freeze
 
   def self.etld_data
     ETLD_DATA

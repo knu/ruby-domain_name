@@ -5,7 +5,7 @@ class DomainName
 
   ETLD_DATA = {
 <% etld_data.each_pair { |key, value| %>    <%= key.inspect %> => <%= value.inspect %>,
-<% } %>  }
+<% } %>  }.freeze
 
   def self.etld_data
     ETLD_DATA

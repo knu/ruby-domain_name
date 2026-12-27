@@ -75,19 +75,7 @@ class DomainName
       (0..25).each { |i| map[65 + i] = map[97 + i] = i }
       # ASCII 0..9 map to 26..35
       (26..35).each { |i| map[22 + i] = i }
-    }
-
-    # Returns the basic code point whose value (when used for
-    # representing integers) is d, which must be in the range 0 to
-    # BASE-1.  The lowercase form is used unless flag is true, in
-    # which case the uppercase form is used.  The behavior is
-    # undefined if flag is nonzero and digit d has no uppercase
-    # form.
-    ENCODE_DIGIT = proc { |d, flag|
-      (d + 22 + (d < 26 ? 75 : 0) - (flag ? (1 << 5) : 0)).chr
-      #  0..25 map to ASCII a..z or A..Z
-      # 26..35 map to ASCII 0..9
-    }
+    }.freeze
 
     DOT = '.'
     PREFIX = 'xn--'
@@ -152,11 +140,11 @@ class DomainName
                 t = k <= bias ? TMIN : k - bias >= TMAX ? TMAX : k - bias
                 break if q < t
                 q, r = (q - t).divmod(BASE - t)
-                output << ENCODE_DIGIT[t + r, false]
+                output << encode_digit(t + r)
                 k += BASE
               }
 
-              output << ENCODE_DIGIT[q, false]
+              output << encode_digit(q)
 
               # Adapt the bias
               delta = h == b ? delta / DAMP : delta >> 1
@@ -293,6 +281,12 @@ class DomainName
             raise ArgumentError, "Encoded label is too long: #{length} characters"
           $1 + decode($2)
         }
+      end
+
+      private
+
+      def encode_digit(digit)
+        (digit + (digit < 26 ? 97 : 22)).chr
       end
     end
   end
