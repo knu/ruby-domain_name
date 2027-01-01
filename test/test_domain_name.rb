@@ -59,6 +59,13 @@ class TestDomainName < Test::Unit::TestCase
     assert_equal "example.com", DomainName.new("example.com".b).hostname
   end
 
+  test "lowercase internationalized labels before Punycode encoding" do
+    host = DomainName.new("WWW.BÜCHER.DE")
+    assert_equal "www.xn--bcher-kva.de", host.hostname
+    assert_equal "bücher.de", host.domain_idn
+    assert_equal host, DomainName.new("www.bu\u0308cher.de")
+  end
+
   test "parse canonical domain names correctly" do
     [
       # Mixed case.

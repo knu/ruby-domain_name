@@ -289,10 +289,10 @@ class DomainName
     # Input must be strictly ASCII-only or unicode.
     # The result will be a downcased, ASCII-only string.
     def normalize(domain)
-      chomped = domain.chomp(DOT)
+      chomped = domain.chomp(DOT).downcase
       normalized = chomped.ascii_only? ? chomped : chomped.unicode_normalize(:nfc)
 
-      DomainName::Punycode.encode_hostname(normalized).downcase
+      DomainName::Punycode.encode_hostname(normalized)
     end
   end
 end
